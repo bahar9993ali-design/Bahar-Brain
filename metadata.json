@@ -1,0 +1,8 @@
+{
+  "name": "BAHAR BRAIN ARENA",
+  "description": "Think Fast. Learn More. Beat Your Best. Offline mobile-first brain training game suite created by Bahar Ali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
