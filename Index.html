@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAHAR X - Horror Experience</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:#eee;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;border-bottom:1px solid #39232a}
+.logo{font-size:24px;font-weight:bold;letter-spacing:4px}
+span{color:#c32d43}
+button{cursor:pointer;color:white}
+.hero{min-height:550px;padding:85px 25px;background:radial-gradient(circle at 80% 35%,#48101c,#09090d 65%);position:relative}
+.tag{color:#d34a5c;letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(55px,12vw,95px);line-height:1;margin:35px 0}
+.hero p{color:#aaa;line-height:1.7;max-width:300px}
+.primary{background:linear-gradient(120deg,#791629,#c52c43);border:0;padding:16px 22px;margin-top:18px;font-weight:bold;letter-spacing:1px}
+.moon{position:absolute;width:110px;height:110px;border-radius:50%;background:#a27d80;box-shadow:0 0 70px #b52c45;right:10%;top:75px;opacity:.35}
+section:not(.hero){padding:60px 22px;text-align:center;border-top:1px solid #292027}
+h2{font-size:30px;letter-spacing:3px}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.worlds button{background:#171217;border:1px solid #542833;min-height:120px;padding:15px;font-size:12px;letter-spacing:1px}
+.worlds button:active{background:#551525}
+.surprise{background:radial-gradient(circle,#32101a,#09090d)}
+#result{padding:25px;margin-top:20px;background:#171217;border:1px solid #71303b;line-height:1.7;color:#e8c9ce}
+input{width:100%;max-width:350px;padding:15px;background:#171217;border:1px solid #71303b;color:white}
+#feedback{color:#d34a5c}
+.footer{background:#100b10}
+#modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-box{background:#171017;border:1px solid #a22b40;padding:30px;text-align:center;max-width:400px;width:100%}
+.modal-box p{color:#c4b9bc;line-height:1.8}
+.modal-box button:first-child{float:right;background:transparent;border:0;font-size:20px}
+@media(min-width:700px){main{max-width:1000px;margin:auto}}
+</style>
+</head>
+<body>
+<header><div class="logo">BAHAR <span>X</span></div><button id="soundBtn" onclick="toggleSound()">♫ SOUND OFF</button></header>
+<main>
+<section class="hero"><div class="tag">✦ OFFLINE HORROR EXPERIENCE</div><h1>DON'T LOOK<br><span>BACK.</span></h1><p>Some doors should remain closed. Are you ready to discover what waits in the dark?</p><button class="primary" onclick="showWorlds()">ENTER THE UNKNOWN ↗</button><div class="moon"></div></section>
+<section id="worlds"><h2>THE <span>WORLDS</span></h2><div class="worlds">
+<button onclick="openWorld('Abandoned House')">⌂<br>ABANDONED HOUSE</button>
+<button onclick="openWorld('Silent School')">▤<br>SILENT SCHOOL</button>
+<button onclick="openWorld('Dark Forest')">♠<br>DARK FOREST</button>
+<button onclick="openWorld('Empty Hospital')">✚<br>EMPTY HOSPITAL</button>
+<button onclick="openWorld('Underground Room')">⌁<br>UNDERGROUND ROOM</button>
+</div></section>
+<section class="surprise"><h2>RANDOM <span>MYSTERY</span></h2><p>Every tap reveals another mysterious experience.</p><button class="primary" onclick="randomMystery()">REVEAL MYSTERY</button><div id="result">Your mystery is waiting...</div></section>
+<section><h2>PUZZLE <span>ROOM</span></h2><p>I have keys but no locks. I have space but no room. What am I?</p><input id="answer" placeholder="Enter your answer"><button class="primary" onclick="checkAnswer()">CHECK ANSWER</button><p id="feedback"></p></section>
+<section class="footer"><h1>BAHAR <span>X</span></h1><p>CREATED BY BAHAR ALI</p><p>ENTER THE UNKNOWN</p></section>
+</main>
+<div id="modal"><div class="modal-box"><button onclick="closeModal()">✕</button><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" onclick="closeModal()">CONTINUE</button></div></div>
+<script>
+const stories=["A light appeared in an abandoned house. Nobody lives there.","The school bell rang at midnight. All classrooms were empty.","You found your own name written on an old tree.","An unknown door appeared in your bedroom wall.","A train arrived at an empty station. Its destination was UNKNOWN.","Someone left a message: DO NOT TURN AROUND.","The hospital clock stopped, but the ticking continued."];
+const worlds={"Abandoned House":"You enter an old house. Dust covers the floor. Somewhere upstairs, a door slowly opens.","Silent School":"The corridor is empty. A classroom light turns on by itself. A strange message appears on the board.","Dark Forest":"Tall trees surround you. A mysterious light appears between the trees.","Empty Hospital":"You discover a file marked ROOM 13. The room number is missing from the map.","Underground Room":"A mysterious room contains three symbols and a locked door."};
+let soundOn=false;
+function showWorlds(){document.getElementById("worlds").scrollIntoView({behavior:"smooth"});}
+function openWorld(name){document.getElementById("modalTitle").textContent=name;document.getElementById("modalText").textContent=worlds[name];document.getElementById("modal").style.display="flex";playSound(140);}
+function closeModal(){document.getElementById("modal").style.display="none";}
+function randomMystery(){let story=stories[Math.floor(Math.random()*stories.length)];document.getElementById("result").textContent=story;playSound(180);}
+function checkAnswer(){let answer=document.getElementById("answer").value.trim().toLowerCase();let feedback=document.getElementById("feedback");if(answer==="keyboard"){feedback.textContent="Correct! Mystery solved. ✦";playSound(440);}else{feedback.textContent="Not correct. Try again!";playSound(120);}}
+function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent=soundOn?"♫ SOUND ON":"♫ SOUND OFF";playSound(300);}
+function playSound(frequency){if(!soundOn)return;try{let audio=new(window.AudioContext||window.webkitAudioContext)();let oscillator=audio.createOscillator();let gain=audio.createGain();oscillator.frequency.value=frequency;oscillator.type="sine";gain.gain.setValueAtTime(0.05,audio.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+0.3);oscillator.connect(gain);gain.connect(audio.destination);oscillator.start();oscillator.stop(audio.currentTime+0.3);}catch(e){}}
+</script>
+</body>
+</html>
